@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: p2p-exchange-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: OWNER_WALLET_ADDRESS
+        sync: false
+      - key: EXCHANGE_RATE_API
+        value: https://rapira.net/exchange/USDT_RUB
+      - key: WEBHOOK_HOST
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: PORT
+        value: 8080
+    healthCheckPath: /health
+    autoDeploy: true
